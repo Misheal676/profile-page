@@ -1,0 +1,245 @@
+/* ---------- Colours and fonts ---------- */
+:root {
+  --ink: #1d2b3a;
+  --primary-color: #1f6f78;
+  --accent-color: #f2b134;
+  --bg: #f5f8fa;
+
+  --font-heading: "Trebuchet MS", sans-serif;
+  --font-body: system-ui, "Segoe UI", sans-serif;
+}
+
+/* ---------- Base ---------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+}
+
+/* ---------- Header ---------- */
+header {
+  background: var(--primary-color);
+  color: white;
+  text-align: center;
+  padding: 3rem 1.5rem;
+}
+
+header h1 {
+  margin: 0 0 0.5rem;
+  font-size: 2.5rem;
+}
+
+header p {
+  margin: 0;
+}
+
+/* ---------- Navigation (Flexbox) ---------- */
+nav {
+  background: var(--ink);
+}
+
+nav ul {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0.75rem;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+}
+
+nav a:hover {
+  color: var(--accent-color);
+}
+
+/* ---------- Main content and sections ---------- */
+main {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+}
+
+section {
+  padding: 2.5rem 0;
+  border-bottom: 2px solid #dbe4ea;
+}
+
+section h2 {
+  margin: 0 0 1rem;
+  font-size: 2rem;
+}
+
+/* ---------- About (Flexbox) ---------- */
+#about {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+#about img {
+  width: 14rem;
+  height: 14rem;
+  object-fit: cover;
+  max-width: 100%;
+  border-radius: 50%;
+  border: 6px solid var(--accent-color);
+}
+
+/* ---------- Skills (Grid) ---------- */
+#skills ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+#skills li {
+  background: white;
+  padding: 1.25rem;
+  border: 1px solid #dbe4ea;
+  border-left: 6px solid var(--primary-color);
+  border-radius: 6px;
+  transition: transform 0.2s ease, border-left-color 0.2s ease;
+}
+
+#skills li:hover {
+  transform: translateY(-4px);
+  border-left-color: var(--accent-color);
+}
+
+#skills h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+}
+
+#skills p {
+  margin: 0;
+}
+
+/* ---------- Contact form ---------- */
+form {
+  display: flex;
+  flex-direction: column;
+  max-width: 34rem;
+}
+
+label {
+  font-weight: 600;
+  margin: 1rem 0 0.35rem;
+}
+
+input,
+textarea {
+  font: inherit;
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  border: 2px solid #b8c6d0;
+  border-radius: 6px;
+  background: white;
+}
+
+input:focus,
+textarea:focus {
+  border-color: var(--primary-color);
+  outline: none;
+}
+
+button {
+  align-self: flex-start;
+  margin-top: 1.5rem;
+  padding: 0.8rem 1.75rem;
+  font: inherit;
+  font-weight: 600;
+  color: white;
+  background: var(--primary-color);
+  border: 2px solid var(--primary-color);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+button:hover {
+  background: var(--accent-color);
+  border-color: var(--accent-color);
+  color: var(--ink);
+}
+
+/* ---------- Footer ---------- */
+footer {
+  background: var(--ink);
+  color: white;
+  text-align: center;
+  padding: 2rem 1.5rem;
+  margin-top: 2rem;
+}
+
+footer ul {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+}
+
+footer a {
+  color: var(--accent-color);
+}
+
+footer a:hover {
+  color: white;
+}
+
+footer p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+
+/* ---------- Responsive: phones ---------- */
+@media (max-width: 600px) {
+  body {
+    font-size: 1rem;
+  }
+
+  header h1 {
+    font-size: 2rem;
+  }
+
+  #about {
+    flex-direction: column;
+    text-align: center;
+    gap: 1.5rem;
+  }
+
+  #about img {
+    width: 10rem;
+    height: 10rem;
+  }
+
+  nav a {
+    padding: 0.5rem 0.75rem;
+  }
+
+  button {
+    align-self: stretch;
+  }
+}
